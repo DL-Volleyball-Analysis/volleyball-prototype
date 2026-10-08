@@ -1,3 +1,7 @@
+> **Archived (October 2026).** This repository is kept read-only for the record of the NTOU capstone.
+> Ongoing work, including court registration and landing detection, is in
+> [volleyball-analysis](https://github.com/DL-Volleyball-Analysis/volleyball-analysis).
+
 # Volleyball Prototype | 排球分析原型
 
 Early research prototype for volleyball video analysis using deep learning. Based on [VolleyVision](https://github.com/shukkkur/VolleyVision).
