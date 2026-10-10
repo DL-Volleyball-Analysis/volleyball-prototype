@@ -1,136 +1,28 @@
-> **Archived (October 2026).** This repository is kept read-only for the record of the NTOU capstone.
-> Ongoing work, including court registration and landing detection, is in
-> [volleyball-analysis](https://github.com/DL-Volleyball-Analysis/volleyball-analysis).
+> **Archived.** Part of the NTOU senior capstone *Volleyball Match Analysis System Based on Deep Learning*.
+> Ongoing work is in [volleyball-analysis](https://github.com/DL-Volleyball-Analysis/volleyball-analysis); this repository is kept read-only as the record of the capstone version.
 
-# Volleyball Prototype | 排球分析原型
+# Capstone: Volleyball Prototype | 排球分析原型
 
-Early research prototype for volleyball video analysis using deep learning. Based on [VolleyVision](https://github.com/shukkkur/VolleyVision).
+The team's first experiments, adapted from [VolleyVision](https://github.com/shukkkur/VolleyVision) (shukkkur):
+ball detection and tracking, player detection, sliding-window action recognition and court segmentation, run
+module by module on sample rallies. It was replaced by the capstone web app and, later, by volleyball-analysis.
 
-排球影片分析的早期研究原型。基於 [VolleyVision](https://github.com/shukkkur/VolleyVision) 開發。
+## Modules
+| Folder | What it does | Upstream figure* |
+|---|---|---|
+| `volleyball_detection/` | YOLOv7-tiny ball detection with DaSiamRPN tracking | mAP@0.5 74.1% |
+| `player_detection/` | YOLOv8m player detection | mAP@0.5 97.2% |
+| `action_recognition/` | YOLOv8m actions (block, defense, serve, set, spike), sliding window | mAP@0.5 92.3% |
+| `court_detection/` | Roboflow court segmentation | mIoU 97.2% |
+| `utils/`, `config.py`, `analysis.py`, `enhanced_combined_analysis.py` | shared helpers and a combined run | |
 
----
+\*Figures reported by the VolleyVision project for its own models and data; the team did not re-measure them.
 
-## Project Structure | 專案結構
+Sample videos (`assets/`) and model weights (`models/`) were removed from the latest version to keep the repository light; they remain in the history at
+[`92da78f`](https://github.com/DL-Volleyball-Analysis/volleyball-prototype/tree/92da78f).
 
-```
-volleyball-prototype/
-├── volleyball_detection/     # Ball detection and tracking | 球偵測與追蹤
-├── player_detection/         # Player detection | 球員偵測
-├── action_recognition/       # Action recognition | 動作識別
-├── court_detection/          # Court segmentation | 場地偵測
-├── models/                   # Pre-trained weights | 預訓練模型
-├── assets/                   # Sample videos | 範例影片
-├── utils/                    # Utility functions | 工具函數
-├── requirements.txt          # Dependencies | 依賴套件
-└── REFERENCES.md             # Citations | 引用資訊
-```
+See [REFERENCES.md](REFERENCES.md) for citations.
 
----
-
-## Features | 功能
-
-| Module | Model | mAP50 | Description |
-|--------|-------|-------|-------------|
-| Ball Detection | YOLOv7-tiny | 74.1% | Fast ball tracking with DaSiamRPN |
-| Player Detection | YOLOv8m | 97.2% | Real-time player detection |
-| Action Recognition | YOLOv8m | 92.31% | 5 classes: block, defense, serve, set, spike |
-| Court Detection | RoboFlow | 97.2% mIoU | Semantic segmentation |
-
----
-
-## Quick Start | 快速開始
-
-### Installation | 安裝
-
-```bash
-pip install -r requirements.txt
-```
-
-### Ball Tracking | 球追蹤
-
-```bash
-cd volleyball_detection
-python3 volley_track.py --input_path ../assets/rallies/rally.mp4 --model yolov7 --marker circle --color yellow
-```
-
-### Player Detection | 球員偵測
-
-```bash
-cd player_detection
-python3 main.py --model ../models/player_detection_yv8.pt --input_path ../assets/rallies/rally.mp4
-```
-
-### Action Recognition | 動作識別
-
-```bash
-cd action_recognition
-python3 sliding_wndow.py --model ../models/action_recognition_yv8.pt --input_path ../assets/rallies/rally.mp4 --conf 0.5
-```
-
-### Court Detection | 場地偵測
-
-```bash
-cd court_detection
-python3 court_detect.py ../assets/rallies/rally.mp4
-```
-
-Note: Court detection requires RoboFlow API key | 場地偵測需要 RoboFlow API key
-
----
-
-## Models | 模型
-
-Pre-trained models in `models/` folder | 預訓練模型位於 `models/` 資料夾：
-
-| Model | File | Task |
-|-------|------|------|
-| Ball Detection | volleyball_detection_yv7.pt | YOLOv7 ball detection |
-| Player Detection | player_detection_yv8.pt | YOLOv8 player detection |
-| Action Recognition | action_recognition_yv8.pt | YOLOv8 action recognition |
-
----
-
-## Parameters | 參數
-
-| Parameter | Description | Default |
-|-----------|-------------|---------|
-| `--model` | Model choice (yolov7/roboflow) | yolov7 |
-| `--marker` | Ball marker (circle/box) | circle |
-| `--color` | Highlight color | yellow |
-| `--conf` | Confidence threshold | 0.2 |
-| `--gpu` | Enable GPU acceleration | False |
-| `--imgsz` | Input image size | 640 |
-
----
-
-## Requirements | 系統需求
-
-- Python 3.8+
-- PyTorch 2.0+
-- OpenCV 4.5+
-- CUDA (optional, for GPU)
-- RoboFlow API key (for court detection)
-
----
-
-## License and Attribution | 授權與引用
-
-**IMPORTANT**: This project is based on [VolleyVision](https://github.com/shukkkur/VolleyVision) by Shukur Sabzaliev.
-
-- **License**: CC BY-NC-ND 4.0
-- **Citation Required**: You must cite the original VolleyVision project
-- See `REFERENCES.md` for complete citation information
-
----
-
-## References | 參考資料
-
-- [Original VolleyVision](https://github.com/shukkkur/VolleyVision)
-- [RoboFlow Platform](https://roboflow.com/)
-- [YOLOv8 Documentation](https://docs.ultralytics.com/)
-
----
-
-*Part of [DL-Volleyball-Analysis](https://github.com/DL-Volleyball-Analysis) - Senior Capstone Project*
-
-*National Taiwan Ocean University - Department of Computer Science*
+## Team
+Liang Yu-Jia 梁祐嘉 (lead), Tsai Pei-Ying 蔡佩穎, Chung Chia-Hsin 鍾佳芯; advisor Professor Ting Pei-Yi 丁培毅.
+Department of Computer Science and Engineering, National Taiwan Ocean University.
