@@ -19,7 +19,7 @@ module by module on sample rallies. It was replaced by the capstone web app and,
 \*Figures reported by the VolleyVision project for its own models and data; the team did not re-measure them.
 
 Sample videos (`assets/`) and model weights (`models/`) were removed from the latest version to keep the repository light; they remain in the history at
-[`92da78f`](https://github.com/DL-Volleyball-Analysis/volleyball-prototype/tree/92da78f).
+[`92da78f`](https://github.com/DL-Volleyball-Analysis/capstone-prototype/tree/92da78f).
 
 See [REFERENCES.md](REFERENCES.md) for citations.
 
